@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 602" width="1120" height="602" role="img" aria-labelledby="title desc">
+  <title id="title">Two BC547B stages for the HMUF02 OLED</title>
+  <desc id="desc">TX1 through 10 kilohms to the first base. Its collector drives SCL. RX1 through 10 kilohms to the second base. Its collector drives SDA. All emitters, OLED ground, supply return and modem ground connect together. The module must have its own signal pull-ups.</desc>
+  <defs>
+    <g id="npn">
+      <rect x="315" y="-17" width="102" height="34" rx="4" fill="#fff" stroke="#41566b" stroke-width="2"/>
+      <text x="366" y="6" text-anchor="middle" font-weight="bold" fill="#223751">10 kΩ</text>
+      <rect x="476" y="-31" width="150" height="62" rx="10" fill="#162f44"/>
+      <g fill="#fff" text-anchor="middle" font-weight="bold">
+        <text x="497" y="6">B</text><text x="605" y="6">C</text><text x="551" y="22">E</text>
+      </g>
+      <path d="M551 31v16m-13 0h26m-21 6h16m-12 6h8" fill="none" stroke="#354c62" stroke-width="3"/>
+      <text x="575" y="60" fill="#354c62" font-size="16">GND</text>
+    </g>
+  </defs>
+  <rect width="1120" height="602" rx="18" fill="#edf4f8"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#0f2c42">
+    <text x="32" y="44" font-size="26" font-weight="bold">HiMI HMUF02  /  OLED wiring</text>
+    <text x="1088" y="43" font-size="18" text-anchor="end">SSD1306  ·  128 × 64  ·  0x3C</text>
+    <path d="M32 64H1088" stroke="#bdcfdc" stroke-width="2"/>
+    <rect x="32" y="93" width="224" height="417" rx="14" fill="#12364e"/>
+    <rect x="864" y="93" width="224" height="417" rx="14" fill="#12364e"/>
+    <g fill="white" font-size="21" font-weight="bold">
+      <text x="54" y="132">MODEM</text><text x="886" y="132">OLED MODULE</text>
+      <text x="54" y="252">TX1  /  GPIO0</text>
+      <text x="54" y="398">RX1  /  GPIO1</text>
+      <text x="54" y="478">GND</text>
+      <text x="886" y="182">VCC  /  VDD</text>
+      <text x="886" y="252">SCL  /  SCK</text>
+      <text x="886" y="398">SDA</text>
+      <text x="886" y="478">GND</text>
+    </g>
+    <g font-size="16" fill="#b7d7e7">
+      <text x="54" y="166">UART disabled</text>
+      <text x="54" y="189">1.8 V logic</text>
+      <text x="886" y="292">Onboard pull-ups</text>
+      <text x="886" y="314">on both signals</text>
+    </g>
+    <g fill="none" stroke-width="4">
+      <path d="M256 245H864" stroke="#008477"/>
+      <path d="M256 391H864" stroke="#245eca"/>
+      <path d="M654 175H864" stroke="#b6311d"/>
+      <path d="M256 471H329m-13 0h26m-21 6h16m-12 6h8M864 471H793m-13 0h26m-21 6h16m-12 6h8" stroke="#354c62"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="635" y="181" text-anchor="end" fill="#a32a1c">Regulated 3.3 V supply*</text>
+      <text x="551" y="202" text-anchor="middle">Q1 · BC547B</text>
+      <text x="551" y="348" text-anchor="middle">Q2 · BC547B</text>
+      <text x="711" y="234" fill="#006b5e">CLOCK</text>
+      <text x="711" y="380" fill="#245eca">DATA</text>
+    </g>
+    <use href="#npn" y="245"/><use href="#npn" y="391"/>
+    <g fill="#008477"><circle cx="256" cy="245" r="6"/><circle cx="864" cy="245" r="6"/></g>
+    <g fill="#245eca"><circle cx="256" cy="391" r="6"/><circle cx="864" cy="391" r="6"/></g>
+    <text x="561" y="486" text-anchor="middle" font-size="16">All GND points share the supply return</text>
+    <text x="32" y="549" font-size="17" font-weight="bold">* Use a breakout rated for 3.3 V. Check the power pins and transistor pinout on your parts.</text>
+    <text x="32" y="578" font-size="17">B = base     C = collector     E = emitter     ·     Functional connections only. Disconnect power before wiring.</text>
+  </g>
+</svg>

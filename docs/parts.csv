@@ -1,0 +1,12 @@
+Quantity,Part,Specification,Use
+1,HiMI HMUF02,Compatible Debian firmware with GPIO v2 and UART disabled,Target
+1,OLED breakout,0.96 inch 128x64 SSD1306 compatible I2C 0x3C rated for 3.3 V with onboard pull-ups,Display
+2,BC547B,NPN transistor with verified C B E pinout,Inverting clock and data stages
+2,10 kOhm resistor,One in series with each transistor base,Base current limiting
+1,Regulated 3.3 V supply,Matched to breakout voltage and current with common ground,OLED power
+1 set,Thin insulated wire,Short low strain connections,Power and signals
+1 set,Electrical insulation,Heat shrink or suitable insulating film,Isolate joints and protect the PCB
+1,USB data cable,Compatible with the target modem,Power and access
+1,Multimeter,DC volts and unpowered continuity checks,Bench tool
+1 set,Fine tip soldering equipment,Solder flux tweezers and magnification,Bench tools
+Optional,USB fan,Externally powered and independent from modem rails,Airflow during bench evaluation

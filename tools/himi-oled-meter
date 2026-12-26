@@ -1,0 +1,21 @@
+#!/bin/sh
+# Set up RX/TX byte counters on wwan0 only.
+# No packet contents are read. No filtering or forwarding verdicts are added.
+set -eu
+[ -f /etc/himi-oled/mobile-meter ] || exit 0
+cmp -s /etc/himi-oled/approved-board /sys/firmware/devicetree/base/serial-number || exit 1
+NFT=/usr/sbin/nft
+if "$NFT" list table inet himi_oled_panel >/dev/null 2>&1; then
+    "$NFT" list counter inet himi_oled_panel h_rx >/dev/null
+    "$NFT" list counter inet himi_oled_panel h_tx >/dev/null
+    exit 0
+fi
+exec "$NFT" -f - <<'METER'
+create table inet himi_oled_panel
+add counter inet himi_oled_panel h_rx
+add counter inet himi_oled_panel h_tx
+add chain inet himi_oled_panel in_meter { type filter hook prerouting priority -150; }
+add chain inet himi_oled_panel out_meter { type filter hook postrouting priority 150; }
+add rule inet himi_oled_panel in_meter iifname "wwan0" counter name h_rx
+add rule inet himi_oled_panel out_meter oifname "wwan0" counter name h_tx
+METER

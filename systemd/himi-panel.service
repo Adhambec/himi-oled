@@ -1,0 +1,28 @@
+[Unit]
+Description=HiMI OLED dashboard for HMUF02 with BC547B stages
+After=local-fs.target systemd-udev-trigger.service dbus.service nftables.service
+ConditionPathExists=/sys/firmware/devicetree/base/serial-number
+ConditionPathExists=/etc/himi-oled/approved-board
+StartLimitIntervalSec=120
+StartLimitBurst=4
+
+[Service]
+Type=simple
+ExecCondition=/usr/bin/cmp -s /etc/himi-oled/approved-board /sys/firmware/devicetree/base/serial-number
+ExecStartPre=-/usr/local/libexec/himi-oled/himi-oled-meter
+ExecStart=/usr/local/libexec/himi-oled/himi-panel --bc547
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=8s
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
