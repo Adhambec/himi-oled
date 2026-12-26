@@ -52,6 +52,16 @@ Each NPN pulls its collector low when its base is driven high. When released, th
 
 The module must have working pull-ups to a compatible logic rail. Check the [SSD1306 interface description](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf#page=19) and the [BC547 family datasheet](https://www.onsemi.com/pdf/datasheet/bc550-d.pdf). The block diagram shows electrical roles. The leg order depends on the part and viewing direction.
 
+## Reusing earphone wire
+
+Fine, flexible copper conductors from an old earphone cable can save space inside the case. Use insulated conductors for the short **TX1 and RX1 leads to the 10 kΩ resistors** and the **collector leads to SCL/SCK and SDA**. Keep both BC547B stages and both resistors in the circuit.
+
+For **VCC/VDD and GND**, use thicker insulated copper wire. You can salvage the power conductors from a spare USB cable with both connectors removed. Keep the OLED on its regulated 3.3 V supply. Do not connect it to USB 5 V.
+
+1. **Prepare the ends.** Disconnect all power and work on loose wires. Try tinning a spare end first. If the strands are enamel-coated, clear the coating only at the tips and check that solder wets the copper. Skip frayed wire and foil wrapped around thread. See [JLCPCB's guide to identifying and tinning headphone wire](https://jlcpcb.com/blog/how-to-fix-headphone-wire).
+2. **Test before soldering to the board.** With each wire disconnected at both ends, check for low, steady resistance end to end while gently flexing it. Check between separate conductors for an open circuit (`OL` or no beep). Replace any lead that fails either check.
+3. **Protect the joints.** Insulate each exposed joint and secure the wire so a tug cannot lift a solder pad. Route it away from sharp shield edges and the case seam.
+
 ## Power and packaging
 
 The early prototype's resistor divider measured about 3.44 V without the full display load and fell to 2.6 V during a test. A later build used a local rail measured around 4.0–4.2 V. **Do not copy that connection from the prototype.** Its compatibility with every module and its role in the later shutdown are unverified. Use the regulated 3.3 V arrangement above with a breakout explicitly rated for it. Avoid backfeeding any modem rail.

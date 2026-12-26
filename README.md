@@ -17,6 +17,8 @@ The demo uses sample addresses and readings. The physical panel determines the p
 - A four-pin 128 × 64 SSD1306-compatible I²C breakout at `0x3C` with onboard pull-ups.
 - Two BC547B NPN transistors, two 10 kΩ resistors, short insulated wires, a common ground and a regulated supply matched to the breakout.
 
+For a tight case, you can [reuse fine copper wire from old earphones](docs/hardware.md#reusing-earphone-wire) for the short signal runs. Use thicker insulated copper wire for power and ground.
+
 This is a write-only interface. The two transistors invert the signals, and the program compensates in software. The modem cannot read an ACK or detect a disconnected display. [Check your PCB and parts](docs/hardware.md) before soldering.
 
 ![HMUF02 GPIO0 and GPIO1 through two 10 kΩ resistors and BC547B transistors to the OLED](docs/wiring.svg)

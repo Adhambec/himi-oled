@@ -4,7 +4,8 @@ Quantity,Part,Specification,Use
 2,BC547B,NPN transistor with verified C B E pinout,Inverting clock and data stages
 2,10 kOhm resistor,One in series with each transistor base,Base current limiting
 1,Regulated 3.3 V supply,Matched to breakout voltage and current with common ground,OLED power
-1 set,Thin insulated wire,Short low strain connections,Power and signals
+As needed,Signal wire,Short insulated copper leads or tested earphone wire,TX1 and RX1 to base resistors and collectors to SCL and SDA
+As needed,Power wire,Thicker insulated copper leads suitable for the display load,Regulated 3.3 V and common GND
 1 set,Electrical insulation,Heat shrink or suitable insulating film,Isolate joints and protect the PCB
 1,USB data cable,Compatible with the target modem,Power and access
 1,Multimeter,DC volts and unpowered continuity checks,Bench tool
